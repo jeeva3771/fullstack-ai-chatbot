@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const { GoogleGenAI } = require("@google/genai");
+const careerPrompt = require("./prompts/careerPrompt");
 
 require("dotenv").config();
 
@@ -26,7 +27,12 @@ app.post("/api/chat", async (req, res) => {
 
         const response = await ai.models.generateContent({
             model: process.env.GEMINI_MODEL,
-            contents: message
+            contents: message,
+            config: {
+                systemInstruction: careerPrompt,
+                temperature: 0.5,
+                maxOutputTokens: 2048
+            }
         })
 
         return res.status(200).json({
