@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import ReactMarkdown from "react-markdown";
 import "./App.css";
+import KnowledgeUpload from "./components/KnowledgeUpload";
 
 const API_URL = "http://localhost:5000/api/chat";
 
@@ -165,13 +166,13 @@ function App() {
             </button>
           ))}
         </div>
-
+        <KnowledgeUpload />
       </aside>
 
       <div className="chat-container">
 
         <header className="chat-header">
-          <h2>AI Career Assistant</h2>
+          <h2>AI Assistant</h2>
           <p>Powered by Gemini AI</p>
         </header>
 
